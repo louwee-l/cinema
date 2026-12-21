@@ -1,0 +1,6 @@
+ru\coursework\cinema\common\TicketDto.class
+ru\coursework\cinema\common\CinemaService.class
+ru\coursework\cinema\common\HallDto.class
+ru\coursework\cinema\common\ClientDto.class
+ru\coursework\cinema\common\MovieDto.class
+ru\coursework\cinema\common\SessionDto.class

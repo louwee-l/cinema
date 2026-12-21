@@ -1,0 +1,8 @@
+package ru.coursework.cinema.server;
+import org.hibernate.Session; import org.hibernate.Transaction; import ru.coursework.cinema.server.entity.Movie; import java.util.List;
+public class MovieDao {
+ public List<Movie> find(String filter){try(Session s=HibernateUtil.factory().openSession()){return s.createQuery("from Movie m where lower(m.title) like :q or lower(m.genre) like :q order by m.title",Movie.class).setParameter("q","%"+(filter==null?"":filter.toLowerCase())+"%").list();}}
+ public Movie save(Movie m){Transaction tx=null;try(Session s=HibernateUtil.factory().openSession()){tx=s.beginTransaction();Movie saved;if(m.getId()==null){s.persist(m);saved=m;}else{saved=(Movie)s.merge(m);}tx.commit();return saved;}catch(RuntimeException e){if(tx!=null)tx.rollback();throw e;}}
+ public void delete(long id){Transaction tx=null;try(Session s=HibernateUtil.factory().openSession()){tx=s.beginTransaction();Long count=s.createQuery("select count(cs) from CinemaSession cs where cs.movie.id=:id",Long.class).setParameter("id",id).uniqueResult();if(count!=null&&count>0)throw new IllegalStateException("Нельзя удалить фильм: для него уже созданы сеансы.");Movie m=s.get(Movie.class,id);if(m!=null)s.remove(m);tx.commit();}catch(RuntimeException e){if(tx!=null)tx.rollback();throw e;}}
+ public long countInRelease(){try(Session s=HibernateUtil.factory().openSession()){return s.createQuery("select count(m) from Movie m where m.status='В прокате'",Long.class).uniqueResult();}}
+}

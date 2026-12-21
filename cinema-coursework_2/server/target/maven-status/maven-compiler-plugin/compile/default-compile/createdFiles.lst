@@ -1,0 +1,13 @@
+ru\coursework\cinema\server\entity\Ticket.class
+ru\coursework\cinema\server\HallDao.class
+ru\coursework\cinema\server\TicketDao.class
+ru\coursework\cinema\server\ClientDao.class
+ru\coursework\cinema\server\entity\Hall.class
+ru\coursework\cinema\server\CinemaServiceImpl.class
+ru\coursework\cinema\server\HibernateUtil.class
+ru\coursework\cinema\server\entity\CinemaSession.class
+ru\coursework\cinema\server\entity\Movie.class
+ru\coursework\cinema\server\SessionDao.class
+ru\coursework\cinema\server\ServerMain.class
+ru\coursework\cinema\server\entity\Client.class
+ru\coursework\cinema\server\MovieDao.class
